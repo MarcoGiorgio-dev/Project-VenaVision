@@ -36,13 +36,3 @@ class Camera:
         self.camera.stop()
         self.camera.close()
         print("Camera closed.")
-
-
-# TIL TEST
-#if __name__ == "__main__":
- #   cam = Camera()
-  #  try:
-   #     cam.start()
-    #    print(cam.get_frame())
-    #finally:
-     #   cam.close()
