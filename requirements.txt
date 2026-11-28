@@ -13,3 +13,9 @@ paramiko
 Flask
 Flask-Login
 python-dotenv
+
+# Database driver used by flasksite/app.py
+psycopg2-binary
+
+# Test dependencies
+pytest
