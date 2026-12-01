@@ -4,10 +4,10 @@ set -euo pipefail
 BASE=/srv/backup
 SSD=/mnt/ssdbackup
 LATEST=$BASE/server1/latest
-USE_SSD=1             # set to 0 if the SSD is not installed
-MAX_AGE_MIN=1560      # internal copy: 26 hours
-SSD_MAX_AGE_H=30      # SSD copy: use 200 for a weekly copy
-MAX_USED=85           # percent full
+USE_SSD=1             
+MAX_AGE_MIN=1560      
+SSD_MAX_AGE_H=30      
+MAX_USED=85           
 
 fail() { logger -p user.err -t backup-check "$1"; echo "FAIL: $1"; exit 1; }
 
