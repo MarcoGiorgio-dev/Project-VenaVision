@@ -17,13 +17,3 @@ class Distance:
     def close(self):
         self.sensor.close()
         print("Ultrasound sensor clsoed.")
-
-
-# TIL TEST
-#dist = Distance()
-#try:
-#    while True:
-#        print(dist.get_distance())
-#        sleep(1)
-#except KeyboardInterrupt:
-#	print("Stopping...")
