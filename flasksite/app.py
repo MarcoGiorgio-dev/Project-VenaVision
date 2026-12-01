@@ -14,7 +14,6 @@ app.config["SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-# Demo user store, replace with a database later
 USERS = {"admin": generate_password_hash("1234")}
 
 
