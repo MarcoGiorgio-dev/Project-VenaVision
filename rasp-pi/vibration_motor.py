@@ -7,7 +7,7 @@ class VibrationMotor:
         self.motor = DigitalOutputDevice(pin)
 
     def vib(self, pulse=0.2, delay=0.15):
-        self.motor.blink(on_time=pulse, off_time=delay, n=2, background=False)
+        self.motor.blink(on_time=pulse, off_time=delay, n=2, background=True)
 
     def close(self):
         self.motor.off()
