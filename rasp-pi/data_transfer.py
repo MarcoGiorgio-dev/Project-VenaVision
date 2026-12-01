@@ -26,7 +26,6 @@ class DataTransfer:
                 filename = Path(img_path).name
                 remote_path = f"{self.remote_dir}/{filename}"
 
-                # Temporary filename prevents displaying image while uploading.
                 temp_path = remote_path + ".tmp"
 
                 sftp.put(img_path, temp_path)
@@ -42,14 +41,3 @@ class DataTransfer:
 
         finally:
             client.close()
-
-
-# TIL TEST
-#if __name__ == "__main__":
-#    data = DataTransfer(
-#        server_ip="192.168.1.10",
-#        username="gruppe4",
-#        p_key=str(Path.home() / ".ssh" / "id_ed25519"),
-#        remote_dir="/project_venavision/Project-VenaVision/flasksite/static",
-#    )
-#    data.send_pic(str(Path.home() / "pictures" / "mr_vein.jpg"))
