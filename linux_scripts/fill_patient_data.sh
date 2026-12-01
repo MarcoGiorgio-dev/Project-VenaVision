@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# COMMAND FOR CHAINING COMMANDS IN PIPELINE - 1 PART FAILS = ENTIRE PIPELINE FAILS
-# "-e" STOPS ON ERRORS, "-u" STOPS ON UNSET VARIABLES & "-o pipefail" FAILS IF ANY COMMAND IN THE PIPELINE FAILS
 set -euo pipefail
 
-# ---------------- CONFIG SECTION ------------------
 DB_HOST="localhost"
 DB_PORT="5432"
 DB_NAME="venavision"
@@ -11,10 +8,6 @@ DB_USER="venavision_user"
 TABLE_NAME="patients"
 COUNT=100
 
-# For security reasons, the password will not be hardcoded. Before running, use the command:
-#   export PGPASSWORD='insert_own_password_here'
-
-# --------- LISTS OF POSSIBLE DATAINSERTS ----------
 MALE_NAMES=(
 	"Peter" "Lars" "Jens" "Michael" "Henrik" "Thomas" "Morten" "Anders" "Jesper" "Mikkel"
 	"Rasmus" "Kasper" "Niels" "Christian" "Martin" "Mads" "Jonas" "Emil" "Oliver" "William"
@@ -93,15 +86,12 @@ COMMENT=(
 	"Has deep laying veins"
 )
 
-# ----------- FUNCTIONS FOR INSERTIONS -------------
-# FUNCTION FOR CHOOSING RANDOM ARGUMENT WITHIN LISTS
 random_from() {
 	local -n list=$1
 	local index=$(( RANDOM % ${#list[@]} ))
 	echo "${list[$index]}"
 }
 
-# FUNCTIONS FOR GENERATING DATES
 random_birth_date() {
 	local start=$1
 	local end=$2
@@ -117,14 +107,12 @@ random_last_prick() {
 	date -d "$n days ago" +%F
 }
 
-# FUNCTION USED FOR FINDING FOLLOW-UP DATE
 add_days() {
 	local base=$1
 	local n=$2
 	date -d "$base + $n days" +%F
 }
 
-# FUNCTION FOR RANDOMLY GENERATING CPR NUMBERS
 make_cpr() {
 	local birth_date=$1
 	local sex=$2
@@ -140,12 +128,10 @@ make_cpr() {
 	printf "%s-%03d%d\n" "$ddmmyy" "$mid" "$last"
 }
 
-# FUNCTION FOR AUTOMATING CONNECTION TO THE POSTGRESQL SERVER
 run_query() {
 	psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 "$@"
 }
 
-# FINAL FUNCTION FOR GENERATING PATIENTS - ALL FUNCTIONS COMBINED AND RUN AS ONE
 patient_generator() {
 	local sql=""
 	for i in $(seq 1 "$COUNT"); do
