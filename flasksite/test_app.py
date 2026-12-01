@@ -1,4 +1,4 @@
-from flasksite import app
+import app
 
 
 def test_homepage():
