@@ -15,14 +15,14 @@ send = DataTransfer(
 
 nir = NIR_led()
 cam = Camera()
-dist = Distance()           # VIGTIGT: Tjek ultrasound_sensor.py før brug!
+dist = Distance()           
 step = Stepper()
 vib = VibrationMotor()
 mark = False
 pic = False
 mark_time = time.monotonic()
 MARK_INTERVAL = 30
-TRIGGER_DISTANCE = 0.10     # 10 cm, men vi skal selv teste hvad der fungere bedst.
+TRIGGER_DISTANCE = 0.10     
 
 def janitor():
     nir.close()
