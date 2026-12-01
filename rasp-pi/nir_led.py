@@ -18,9 +18,3 @@ class NIR_led:
         self.nir.close()
         self.led.close()
         print("All LEDs closed.")
-
-# TIL TEST
-#nir_led = NIR_led()
-#nir_led.on()
-#sleep(2)
-#nir_led.off
